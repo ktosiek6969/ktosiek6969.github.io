@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otwieranie pokoju…</title>
+<body>
+<p>Otwieranie pokoju INTERWALNIA…</p>
+<script>
+(function(){
+  var match = location.pathname.match(/^\/room\/([A-Za-z0-9]{6})\/?$/i);
+  if (match) {
+    location.replace(location.origin + "/?room=" + encodeURIComponent(match[1].toUpperCase()) + "&fromPath=1");
+  } else {
+    location.replace(location.origin + "/");
+  }
+})();
+</script>
+</body>
+</html>
